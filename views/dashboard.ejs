@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<h2 class="mb-4">Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">Resources</h5>
+        <p class="display-6"><%= stats.resources %></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">Domains</h5>
+        <p class="display-6"><%= stats.domains %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">Recent resources</div>
+      <ul class="list-group list-group-flush">
+        <% recent.forEach(r => { %>
+          <li class="list-group-item">
+            <strong><%= r.title %></strong>
+            <div class="small text-muted"><%= r.domain_name || 'No domain' %> • <%= r.type %> • <%= r.purpose || 'General' %></div>
+          </li>
+        <% }) %>
+        <% if (recent.length === 0) { %>
+          <li class="list-group-item">No resources yet.</li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">Favorites</div>
+      <ul class="list-group list-group-flush">
+        <% favorites.forEach(f => { %>
+          <li class="list-group-item">
+            <strong><%= f.title %></strong>
+            <div class="small text-muted"><%= f.domain_name || 'No domain' %> • <%= f.type %></div>
+          </li>
+        <% }) %>
+        <% if (favorites.length === 0) { %>
+          <li class="list-group-item">No favorites selected.</li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>
