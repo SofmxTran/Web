@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<h2 class="mb-3">Add resource</h2>
+<form method="POST" action="/resources" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input type="text" name="title" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Domain</label>
+    <select name="domain_id" class="form-select">
+      <option value="">No domain</option>
+      <% domains.forEach(d => { %>
+        <option value="<%= d.id %>"><%= d.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-12">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control" rows="3"></textarea>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <select name="type" class="form-select" id="typeSelect">
+      <option value="FILE">File</option>
+      <option value="LINK">Link</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Purpose</label>
+    <input type="text" name="purpose" class="form-control" placeholder="Study, Reference...">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Upload file (if type is FILE)</label>
+    <input type="file" name="file" class="form-control">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">URL (if type is LINK)</label>
+    <input type="url" name="url" class="form-control" placeholder="https://example.com">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a href="/resources" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<h2 class="mb-3">Edit resource</h2>
+<form method="POST" action="/resources/<%= resource.id %>" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input type="text" name="title" class="form-control" required value="<%= resource.title %>">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Domain</label>
+    <select name="domain_id" class="form-select">
+      <option value="">No domain</option>
+      <% domains.forEach(d => { %>
+        <option value="<%= d.id %>" <%= resource.domain_id == d.id ? 'selected' : '' %>><%= d.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-12">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control" rows="3"><%= resource.description %></textarea>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <select name="type" class="form-select">
+      <option value="FILE" <%= resource.type === 'FILE' ? 'selected' : '' %>>File</option>
+      <option value="LINK" <%= resource.type === 'LINK' ? 'selected' : '' %>>Link</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Purpose</label>
+    <input type="text" name="purpose" class="form-control" value="<%= resource.purpose %>">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Upload new file (optional)</label>
+    <input type="file" name="file" class="form-control">
+    <% if (resource.file_path) { %>
+      <small class="text-muted">Current file: <a href="<%= resource.file_path %>" target="_blank">View</a></small>
+    <% } %>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">URL (if type is LINK)</label>
+    <input type="url" name="url" class="form-control" value="<%= resource.url %>">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Update</button>
+    <a href="/resources" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

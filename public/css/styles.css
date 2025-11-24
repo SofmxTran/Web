@@ -1,0 +1,11 @@
+body {
+  background-color: #f5f7fb;
+}
+
+.card-header {
+  font-weight: 600;
+}
+
+.table td {
+  vertical-align: middle;
+}
